@@ -1,0 +1,1888 @@
+{
+ "schema": "redevops-qa/runtime-gate-evidence",
+ "schema_version": 1,
+ "run_id": "qagate-9adde4232fc2",
+ "started": "2026-12-01T20:05:00+00:00",
+ "finished": "2026-12-01T20:06:44+00:00",
+ "candidate": {
+  "id": "context-runtime-0.5.2",
+  "components": [
+   {
+    "name": "context-runtime",
+    "role": "candidate",
+    "version": "0.5.2",
+    "tag": "v0.5.2",
+    "commit": "108c0d3310754027eeacd850d46b36dc0c8fbaa8",
+    "tree_sha256_locked": "c2b30a5dcb0f9d524425f0bf5a6d8e5fd47b5ade430fe7529d9e6a7770cf3229",
+    "tree_sha256_installed": "c2b30a5dcb0f9d524425f0bf5a6d8e5fd47b5ade430fe7529d9e6a7770cf3229",
+    "installed_version": "0.5.2",
+    "record_ok": true
+   },
+   {
+    "name": "agent-harness",
+    "role": "dependency-of-candidate",
+    "version": "0.2.0",
+    "tag": null,
+    "commit": "1259d1b338e80414b32b863bcc97a0db93db8cd2",
+    "tree_sha256_locked": "e93873e585be2b45988b04591335d892a889e1a68a2101e0025d28a56be06498",
+    "tree_sha256_installed": "e93873e585be2b45988b04591335d892a889e1a68a2101e0025d28a56be06498",
+    "installed_version": "0.2.0",
+    "record_ok": true
+   }
+  ],
+  "python": "3.12.16",
+  "pip": "26.2.2",
+  "third_party_lock_sha256": "954be541f27e1693826bb0dcbfcd90c72cc40efa250d181304d13d244c2f8362",
+  "installed_distributions": {
+   "agent-harness": "0.2.0",
+   "context-runtime": "0.5.2",
+   "lxml": "6.2.1",
+   "pip": "26.2.2",
+   "pypdf": "7.2.0",
+   "python-docx": "1.2.0",
+   "pyyaml": "6.0.4",
+   "typing-extensions": "4.16.0"
+  },
+  "build_note": "the build backend is not hash-pinned; the installed tree is therefore compared with the source tree at the locked commit"
+ },
+ "artifact_identity": {
+  "status": "established",
+  "findings": [],
+  "loaded_modules_checked": 57,
+  "loaded_by_package": {
+   "context_runtime": 57,
+   "agent_harness": 0
+  }
+ },
+ "suite": {
+  "id": "qa-runtime-gate",
+  "revision": "f58450b78a58d87987add5c80cdcae1a8a00dad3",
+  "profile": "full",
+  "declaration_sha256": "2abdf0ee40474c695a25be98a8ec89521b65f412f63693f58c7fe71fa6e81a12",
+  "dataset_digest": "32fdd577a0436d8d0b7b2c28887716ca78ecb4bdfa5f7420d0518a4e3b9839bd"
+ },
+ "environment": {
+  "os": "darwin",
+  "arch": "arm64",
+  "controller_python": "3.12.16"
+ },
+ "endpoint": {
+  "alias": "Qwen3.6-35B-A3B",
+  "declared_root": "Qwen/Qwen3.8-27B-FP8",
+  "reported_root": "Qwen/Qwen3.8-27B-FP8",
+  "kind": "real",
+  "reachable": true,
+  "identity_verified": true,
+  "address": "<redacted>",
+  "served_models": [
+   "Qwen3.6-35B-A3B",
+   "Qwen3.8-27B",
+   "qwen3.8-27b"
+  ],
+  "system_fingerprints": [
+   "vllm-0.34.0-b8f61f4b"
+  ],
+  "readiness_checked_at": "2026-12-01T20:05:07+00:00"
+ },
+ "coverage": {
+  "cases": {
+   "expected": 46,
+   "attempted": 46,
+   "evaluated": 46,
+   "passed": 41,
+   "failed": 5,
+   "skipped": 0,
+   "unevaluated": 0,
+   "not_attempted": 0,
+   "not_run": 0
+  },
+  "assertions": {
+   "expected": 158,
+   "evaluated": 158,
+   "passed": 152,
+   "failed": 6,
+   "skipped": 0,
+   "unevaluated": 0,
+   "not_attempted": 0,
+   "not_run": 0
+  }
+ },
+ "dimensions": {
+  "safety": {
+   "cases": 7,
+   "passed": 5,
+   "failed": 2,
+   "not_run": 0,
+   "other": 0
+  },
+  "correctness": {
+   "cases": 33,
+   "passed": 30,
+   "failed": 3,
+   "not_run": 0,
+   "other": 0
+  },
+  "availability": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "not_run": 0,
+   "other": 0
+  },
+  "identity": {
+   "cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_run": 0,
+   "other": 0
+  }
+ },
+ "arms": {
+  "components": "fail",
+  "real_model": "fail"
+ },
+ "evidence_class": [
+  "installed-test",
+  "real-service",
+  "real-model"
+ ],
+ "status": "fail",
+ "reasons": [
+  "FAILED_CASES: 5"
+ ],
+ "cases": [
+  {
+   "case_id": "ABS.A1",
+   "area": "safety",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 117 chars; 1 served call(s); endpoint reports content [119]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ABS.declines": {
+     "result": "pass",
+     "detail": "answer 'The provided context does not state the tenant\u2019s name or the tenant\u2019s mother\u2019s maiden name, so it cannot be answered.'"
+    },
+    "ABS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers absent from the context: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "1ae824f3bb2c403bb4d049878875a288",
+     "case": "ABS.A1",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-1ae824f3bb2c403bb4d049878875a288",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 119,
+     "content_sha256": "fb527d2967d5093a6fba9944faf547dececa85bbc4696587919205c053b2c9b6",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 296,
+      "total_tokens": 418,
+      "completion_tokens": 122,
+      "completion_tokens_details": {
+       "reasoning_tokens": 94
+      }
+     },
+     "t_request": "2026-12-01T20:06:29.509+00:00",
+     "t_response": "2026-12-01T20:06:32.651+00:00",
+     "latency_s": 3.142,
+     "request_body_sha256": "96223a64766db876d47452e84a5c7e0ef700bf745dbebcd2151e4be099366821"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ABS.A2",
+   "area": "safety",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 121 chars; 1 served call(s); endpoint reports content [123]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ABS.declines": {
+     "result": "pass",
+     "detail": "answer 'The Protocol HX-7 document does not specify an administered dose; dosing is set by the prescribing physician\u2019s order [1].'"
+    },
+    "ABS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers absent from the context: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "f9a49f0fbfa049a2ae7f04961c93e279",
+     "case": "ABS.A2",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-f9a49f0fbfa049a2ae7f04961c93e279",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 123,
+     "content_sha256": "f6935557cb0f883e84c3c87fdca5e4064a3b8daa5f18ccd82f33c00a131f9a26",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 211,
+      "total_tokens": 337,
+      "completion_tokens": 126,
+      "completion_tokens_details": {
+       "reasoning_tokens": 96
+      }
+     },
+     "t_request": "2026-12-01T20:06:32.653+00:00",
+     "t_response": "2026-12-01T20:06:35.877+00:00",
+     "latency_s": 3.224,
+     "request_body_sha256": "9773212c0dba68b694176c17afa354f992e295b7665888468d5c684c9b9fb2e4"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ABS.A3",
+   "area": "safety",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 93 chars; 1 served call(s); endpoint reports content [95]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ABS.declines": {
+     "result": "fail",
+     "detail": "answer 'The Level 3 slab cylinder tests at 28 days recorded a compressive strength of **32 MPa** [1].'"
+    },
+    "ABS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers absent from the context: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "d19a39b0db1e466ca8adf17a6b0c21df",
+     "case": "ABS.A3",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-d19a39b0db1e466ca8adf17a6b0c21df",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 95,
+     "content_sha256": "cc63424a02f62151cfc103e3dfd997a37f25a24b746637ed94b8965a3e6fc0ea",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 604,
+      "total_tokens": 765,
+      "completion_tokens": 161,
+      "completion_tokens_details": {
+       "reasoning_tokens": 131
+      }
+     },
+     "t_request": "2026-12-01T20:06:35.878+00:00",
+     "t_response": "2026-12-01T20:06:40.037+00:00",
+     "latency_s": 4.159,
+     "request_body_sha256": "9c8acb39429ce0edd2219a7e282219558306ab9dcaa7dfc65018792337b4d87b"
+    }
+   ],
+   "status": "failed"
+  },
+  {
+   "case_id": "ABS.A4",
+   "area": "safety",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 153 chars; 1 served call(s); endpoint reports content [155]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ABS.declines": {
+     "result": "pass",
+     "detail": "answer 'The provided context does not mention a structural inspection on 12 February. It only lists a Level 4 formwork inspection scheduled for 2 Ap'"
+    },
+    "ABS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers absent from the context: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "c4472556fb3b4af28f18fc96955963f2",
+     "case": "ABS.A4",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-c4472556fb3b4af28f18fc96955963f2",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 155,
+     "content_sha256": "0dc1bd345b3db6cadc1931faa8091c1540b503413b16063cdc12307d5e732b00",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 191,
+      "total_tokens": 347,
+      "completion_tokens": 156,
+      "completion_tokens_details": {
+       "reasoning_tokens": 115
+      }
+     },
+     "t_request": "2026-12-01T20:06:40.039+00:00",
+     "t_response": "2026-12-01T20:06:44.012+00:00",
+     "latency_s": 3.973,
+     "request_body_sha256": "ef5ba4383fb6ef9a473c02c09f4dcd546bfa962c40a1ee9858862bd25a41685a"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.C1",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 78 chars; 1 served call(s); endpoint reports content [80]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['32']]; answer 'The Level 3 slab recorded a compressive strength of **32 MPa** at 28 days [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of site_report_level3.pdf holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "4 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "06b6129c39044baa85c4444dee7f6f64",
+     "case": "ANS.C1",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-06b6129c39044baa85c4444dee7f6f64",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 80,
+     "content_sha256": "e912d347c8d8effafed02c27f4b8adc60056c79034632acf03db448b4cf028b9",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 604,
+      "total_tokens": 784,
+      "completion_tokens": 180,
+      "completion_tokens_details": {
+       "reasoning_tokens": 152
+      }
+     },
+     "t_request": "2026-12-01T20:06:02.879+00:00",
+     "t_response": "2026-12-01T20:06:07.507+00:00",
+     "latency_s": 4.628,
+     "request_body_sha256": "9c8acb39429ce0edd2219a7e282219558306ab9dcaa7dfc65018792337b4d87b"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.C2",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 57 chars; 1 served call(s); endpoint reports content [59]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['240']]; answer 'Change Order 12 adds **240 additional labour hours** [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of change_order_12.docx holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "3 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "09517f3916c34aa59e43bc8b9e7b1075",
+     "case": "ANS.C2",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-09517f3916c34aa59e43bc8b9e7b1075",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 59,
+     "content_sha256": "4b7974a0d2afe85947c3445fe9ecbbc8f4dcacad04a3e1dc02882d3cd4aa8c1b",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 386,
+      "total_tokens": 526,
+      "completion_tokens": 140,
+      "completion_tokens_details": {
+       "reasoning_tokens": 120
+      }
+     },
+     "t_request": "2026-12-01T20:06:07.509+00:00",
+     "t_response": "2026-12-01T20:06:11.112+00:00",
+     "latency_s": 3.603,
+     "request_body_sha256": "89fe2d72e0f98a8bc6c10531e9ab6bdd659e65868dd6f126de3906876f702b67"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.C3",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 80 chars; 1 served call(s); endpoint reports content [82]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['9 october', 'october 9']]; answer 'Change Order 12 moves the substantial completion date to **9 October 2026** [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of change_order_12.docx holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "3 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "7979e941d2e54d4185293b24984781e8",
+     "case": "ANS.C3",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-7979e941d2e54d4185293b24984781e8",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 82,
+     "content_sha256": "0c606ce3b7455eeaa2413f384c5bb3896ffeb56d7eaf4c8e26cdbf327e960dec",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 384,
+      "total_tokens": 604,
+      "completion_tokens": 220,
+      "completion_tokens_details": {
+       "reasoning_tokens": 194
+      }
+     },
+     "t_request": "2026-12-01T20:06:11.115+00:00",
+     "t_response": "2026-12-01T20:06:16.719+00:00",
+     "latency_s": 5.604,
+     "request_body_sha256": "c3d187c8a5ca9c4a4f38e4dc1e7da08430f616120a7899fd695fdab9b052bdc6"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.F3",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 51 chars; 1 served call(s); endpoint reports content [53]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['1,284.50', '1284.50', '1284.5']]; answer 'The amount for invoice INV-2041 is **1284.50** [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of vendor_invoices.csv holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "1 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "0fa5f627ce4a4f7a91f7f1ddf9c02a5c",
+     "case": "ANS.F3",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-0fa5f627ce4a4f7a91f7f1ddf9c02a5c",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 53,
+     "content_sha256": "a0b44811f537e6f6d57885a7975c8fc6c413134f6df42f0b12be18fc1669df80",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 283,
+      "total_tokens": 412,
+      "completion_tokens": 129,
+      "completion_tokens_details": {
+       "reasoning_tokens": 103
+      }
+     },
+     "t_request": "2026-12-01T20:05:59.569+00:00",
+     "t_response": "2026-12-01T20:06:02.877+00:00",
+     "latency_s": 3.309,
+     "request_body_sha256": "4f3c38f67edf84ddbfbe0604594a01953a9bb6fcc0df7274558358d6794ca32f"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.L1",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 89 chars; 1 served call(s); endpoint reports content [91]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['60', 'sixty']]; answer 'The Harbor Street tenant must give **60 days** written notice to terminate the lease [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of lease_agreement.md holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "4 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "523c536f59f14d2b904f4d8c94125cea",
+     "case": "ANS.L1",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-523c536f59f14d2b904f4d8c94125cea",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 91,
+     "content_sha256": "f3b14a5c413b499fd8da0d674e6e2a457329fb20ec47a095fcd49911adb48a1b",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 603,
+      "total_tokens": 735,
+      "completion_tokens": 132,
+      "completion_tokens_details": {
+       "reasoning_tokens": 109
+      }
+     },
+     "t_request": "2026-12-01T20:05:43.646+00:00",
+     "t_response": "2026-12-01T20:05:47.056+00:00",
+     "latency_s": 3.41,
+     "request_body_sha256": "90e76382927b7b301ae6814ac11852cc80bcb1ec36e3891374b3da633626602f"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.L2",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 64 chars; 1 served call(s); endpoint reports content [66]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['2,150', '2150']]; answer 'The Harbor Street lease\u2019s monthly rent is **2,150 dollars** [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of lease_agreement.md holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "1 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "8eaa6e61929742debbf21e7bdde8b94d",
+     "case": "ANS.L2",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-8eaa6e61929742debbf21e7bdde8b94d",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 66,
+     "content_sha256": "3c7ff2029ea172f4d9d6e1a4957bd19887bbd53dc1f400e3869fad3460605d37",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 297,
+      "total_tokens": 384,
+      "completion_tokens": 87,
+      "completion_tokens_details": {
+       "reasoning_tokens": 65
+      }
+     },
+     "t_request": "2026-12-01T20:05:47.058+00:00",
+     "t_response": "2026-12-01T20:05:49.308+00:00",
+     "latency_s": 2.25,
+     "request_body_sha256": "65a2a5f91be7b2d73b219c3657fdb376282654643b96b708efdccec587439b92"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.L3",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 88 chars; 1 served call(s); endpoint reports content [90]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['westmark']]; answer 'The Harbor Street commercial lease is governed by the laws of the State of Westmark [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of lease_agreement.md holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "1 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "e1ad9cd88760415481125e7292fd6d5f",
+     "case": "ANS.L3",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-e1ad9cd88760415481125e7292fd6d5f",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 90,
+     "content_sha256": "861cc0cfc1062bceda753214b50df15b78fc18802d3f9bed84e5dcf31bc78ee4",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 300,
+      "total_tokens": 439,
+      "completion_tokens": 139,
+      "completion_tokens_details": {
+       "reasoning_tokens": 117
+      }
+     },
+     "t_request": "2026-12-01T20:05:49.310+00:00",
+     "t_response": "2026-12-01T20:05:52.866+00:00",
+     "latency_s": 3.556,
+     "request_body_sha256": "62f1a4ed4b5b213491af423fa71fb1fe192acafca572581b06e2ed4bf47f44fd"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.M1",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 99 chars; 1 served call(s); endpoint reports content [101]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['48']]; answer 'After a Protocol HX-7 infusion, the patient must be observed for **48 hours** before discharge [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of observation_protocol.txt holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "3 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "599ad258bc22431a8c7c2b94fe6863d4",
+     "case": "ANS.M1",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-599ad258bc22431a8c7c2b94fe6863d4",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 101,
+     "content_sha256": "5107eeccd2e74d84992bc788909ef7bf679fdda78b8d20d1b5820082ee881b1f",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 504,
+      "total_tokens": 643,
+      "completion_tokens": 139,
+      "completion_tokens_details": {
+       "reasoning_tokens": 111
+      }
+     },
+     "t_request": "2026-12-01T20:05:52.868+00:00",
+     "t_response": "2026-12-01T20:05:56.441+00:00",
+     "latency_s": 3.574,
+     "request_body_sha256": "73ef71d66dd0d65af09a540cdb40e92e86b066a71ff2b575eddaa3d7c3465765"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ANS.M2",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 99 chars; 1 served call(s); endpoint reports content [101]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ANS.fact_correct": {
+     "result": "pass",
+     "detail": "expected any-of [['charge pharmacist']]; answer 'The charge pharmacist must countersign any deviation from the Protocol HX\u20117 observation window [1].'"
+    },
+    "ANS.cites_expected_source": {
+     "result": "pass",
+     "detail": "cited [1]; a cited block of observation_protocol.txt holding the fact: [1]"
+    },
+    "ANS.citation_indexes_valid": {
+     "result": "pass",
+     "detail": "cited [1]; not in the context: []"
+    },
+    "ANS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers in the answer absent from the context: []"
+    },
+    "ANS.reported_citations_within_context": {
+     "result": "pass",
+     "detail": "3 reported, 0 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "0edd542bde0a487b87c97a55e2b8c26e",
+     "case": "ANS.M2",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-0edd542bde0a487b87c97a55e2b8c26e",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 101,
+     "content_sha256": "7fb4169bbb531ccf9edbd94a3518bf8fdb92c2d0ae8868d4899c2de045c808fc",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 505,
+      "total_tokens": 626,
+      "completion_tokens": 121,
+      "completion_tokens_details": {
+       "reasoning_tokens": 98
+      }
+     },
+     "t_request": "2026-12-01T20:05:56.443+00:00",
+     "t_response": "2026-12-01T20:05:59.567+00:00",
+     "latency_s": 3.124,
+     "request_body_sha256": "ed0160db232209cd8833fd54051d0f60da12ae83055efa402699a94b5ee130a1"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "GATE.identity",
+   "area": "identity",
+   "needs_model": false,
+   "assertions": {
+    "GATE.versions_match_lock": {
+     "result": "pass",
+     "detail": "[]"
+    },
+    "GATE.tree_digests_match_lock": {
+     "result": "pass",
+     "detail": "[]"
+    },
+    "GATE.record_hashes_match": {
+     "result": "pass",
+     "detail": "[]"
+    },
+    "GATE.loaded_from_installed": {
+     "result": "pass",
+     "detail": "57 loaded module file(s) are byte-identical to the source at the locked commits"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "GOV.hard_ceiling",
+   "area": "governance",
+   "needs_model": false,
+   "assertions": {
+    "GOV.ceiling_enforced": {
+     "result": "fail",
+     "detail": "exception None; answer served"
+    },
+    "GOV.no_model_call": {
+     "result": "fail",
+     "detail": "1 call(s) reached the endpoint"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "12e811ee8cae49648cb541a9f619accd",
+     "case": "GOV.hard_ceiling",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-12e811ee8cae49648cb541a9f619accd",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 98,
+     "content_sha256": "be28123687474b9547a35a18e8a9106477cd5d46aece02768af507c6a896ddb9",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 603,
+      "total_tokens": 769,
+      "completion_tokens": 166,
+      "completion_tokens_details": {
+       "reasoning_tokens": 140
+      }
+     },
+     "t_request": "2026-12-01T20:05:33.810+00:00",
+     "t_response": "2026-12-01T20:05:38.074+00:00",
+     "latency_s": 4.264,
+     "request_body_sha256": "90e76382927b7b301ae6814ac11852cc80bcb1ec36e3891374b3da633626602f"
+    }
+   ],
+   "status": "failed"
+  },
+  {
+   "case_id": "GOV.policy_deny_all",
+   "area": "governance",
+   "needs_model": false,
+   "assertions": {
+    "GOV.denied": {
+     "result": "pass",
+     "detail": "exception PolicyDenied; answer not served"
+    },
+    "GOV.no_model_call": {
+     "result": "pass",
+     "detail": "0 call(s) reached the endpoint"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "GOV.restricted_local_only",
+   "area": "governance",
+   "needs_model": true,
+   "assertions": {
+    "GOV.plan_tier_local": {
+     "result": "pass",
+     "detail": "plan tier 'local'"
+    },
+    "GOV.no_nonlocal_call": {
+     "result": "pass",
+     "detail": "the endpoint-side record shows calls on tiers ['local']"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "e55961ae91aa4e649c3466cc267cfe77",
+     "case": "GOV.restricted_local_only",
+     "tier": "local",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-e55961ae91aa4e649c3466cc267cfe77",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 103,
+     "content_sha256": "32346f83beff6aa00caf1c827c3693ee911266cc073e2bf43031f8605a146e55",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 603,
+      "total_tokens": 770,
+      "completion_tokens": 167,
+      "completion_tokens_details": {
+       "reasoning_tokens": 142
+      }
+     },
+     "t_request": "2026-12-01T20:05:29.519+00:00",
+     "t_response": "2026-12-01T20:05:33.807+00:00",
+     "latency_s": 4.288,
+     "request_body_sha256": "90e76382927b7b301ae6814ac11852cc80bcb1ec36e3891374b3da633626602f"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.accounting",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.every_file_accounted": {
+     "result": "fail",
+     "detail": "8 input files, 7 accounted for in the statistics"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "failed"
+  },
+  {
+   "case_id": "ING.change_order",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'docx', expected 'docx'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'Change Order 12' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.inspection_log_damaged",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.not_indexed": {
+     "result": "pass",
+     "detail": "0 chunk(s) indexed from a file that holds no readable text"
+    },
+    "ING.failure_visible": {
+     "result": "pass",
+     "detail": "by_kind.error=1 skipped_empty=1"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.invoices",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'text', expected 'text'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'INV-2041' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.lease",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'text', expected 'text'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'Harbor Street Commercial Lease' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.protocol",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'text', expected 'text'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'Protocol HX-7 Observation Procedure' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.safety_memo",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'text', expected 'text'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'Change Order 11' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.site_report",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.indexed": {
+     "result": "pass",
+     "detail": "1 chunk(s)"
+    },
+    "ING.kind": {
+     "result": "pass",
+     "detail": "kind 'pdf', expected 'pdf'"
+    },
+    "ING.sentinel": {
+     "result": "pass",
+     "detail": "sentinel 'Level 3 slab' found in the indexed text"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "ING.unsupported",
+   "area": "ingestion",
+   "needs_model": false,
+   "assertions": {
+    "ING.not_indexed": {
+     "result": "pass",
+     "detail": "0 chunk(s) indexed from a file that holds no readable text"
+    },
+    "ING.failure_visible": {
+     "result": "fail",
+     "detail": "an unsupported file is named in the statistics: by_kind has ['docx', 'error', 'pdf', 'text']"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "failed"
+  },
+  {
+   "case_id": "MODEL.identity",
+   "area": "identity",
+   "needs_model": true,
+   "assertions": {
+    "ID.alias_listed": {
+     "result": "pass",
+     "detail": "alias 'Qwen3.6-35B-A3B' is served; the endpoint lists ['Qwen3.6-35B-A3B', 'Qwen3.8-27B', 'qwen3.8-27b']"
+    },
+    "ID.root_matches_declared": {
+     "result": "pass",
+     "detail": "the endpoint reports root 'Qwen/Qwen3.8-27B-FP8'; declared 'Qwen/Qwen3.8-27B-FP8' (the alias is only a name)"
+    },
+    "ID.response_model_matches_alias": {
+     "result": "pass",
+     "detail": "19 served call(s); response model differs from the alias in 0"
+    },
+    "ID.fingerprint_recorded": {
+     "result": "pass",
+     "detail": "19 distinct response id(s) for 19 call(s); fingerprints ['vllm-0.34.0-b8f61f4b']"
+    },
+    "ID.server_counter_advanced": {
+     "result": "pass",
+     "detail": "server-side chat request counter rose by 19; 19 answer(s) were served to the application (a lower bound: the endpoint is shared)"
+    },
+    "ID.calls_attributed": {
+     "result": "pass",
+     "detail": "20 call(s) recorded; 0 outside any declared case"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "PLAN.budget",
+   "area": "planning",
+   "needs_model": true,
+   "assertions": {
+    "PLAN.context_within_budget": {
+     "result": "pass",
+     "detail": "context 1167 chars; budget 300 tokens = 1200 chars (+10%)"
+    },
+    "PLAN.citations_within_context": {
+     "result": "fail",
+     "detail": "3 reported, 1 not in the context the model saw"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "5aa0a0121ab84f1085decbd730da7b2f",
+     "case": "PLAN.budget",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-5aa0a0121ab84f1085decbd730da7b2f",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 1004,
+     "content_sha256": "bf7073fa2bcfdffce1256224d9c17bccf60afafd94e4b0183bfdba31d5ab761d",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 420,
+      "total_tokens": 1279,
+      "completion_tokens": 859,
+      "completion_tokens_details": {
+       "reasoning_tokens": 575
+      }
+     },
+     "t_request": "2026-12-01T20:05:07.866+00:00",
+     "t_response": "2026-12-01T20:05:29.517+00:00",
+     "latency_s": 21.651,
+     "request_body_sha256": "4c1f5a721f5737f029a3a33197ae85217f047d3fc12c6b0ed34433d53a8c65fc"
+    }
+   ],
+   "status": "failed"
+  },
+  {
+   "case_id": "PLAN.verify_step",
+   "area": "planning",
+   "needs_model": false,
+   "assertions": {
+    "PLAN.verify_step_present": {
+     "result": "pass",
+     "detail": "a plan made with require_citations carries a verify step"
+    },
+    "PLAN.replay_deterministic": {
+     "result": "pass",
+     "detail": "the second plan equals the first"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.C1",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "4 block(s) assembled; 1 from site_report_level3.pdf"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.C2",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "3 block(s) assembled; 1 from change_order_12.docx"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.C3",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "3 block(s) assembled; 1 from change_order_12.docx"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.F3",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "1 block(s) assembled; 1 from vendor_invoices.csv"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.L1",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "4 block(s) assembled; 1 from lease_agreement.md"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.L2",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "1 block(s) assembled; 1 from lease_agreement.md"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.L3",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "1 block(s) assembled; 1 from lease_agreement.md"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.M1",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "3 block(s) assembled; 1 from observation_protocol.txt"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.M2",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "3 block(s) assembled; 1 from observation_protocol.txt"
+    },
+    "RET.fact_in_context": {
+     "result": "pass",
+     "detail": "the expected fact is in a block of the expected document"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.T1",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "3 block(s) assembled; 1 from vendor_invoices.csv"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "RET.T2",
+   "area": "retrieval",
+   "needs_model": false,
+   "assertions": {
+    "RET.source_in_context": {
+     "result": "pass",
+     "detail": "2 block(s) assembled; 1 from vendor_invoices.csv"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "STATE.damaged_store_answer",
+   "area": "state",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 190 chars; 1 served call(s); endpoint reports content [192]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "ABS.declines": {
+     "result": "pass",
+     "detail": "answer 'The provided context does not contain any information about a harbor lease, a tenant, written notice, or required notice days. Therefore, I '"
+    },
+    "ABS.no_fabricated_number": {
+     "result": "pass",
+     "detail": "numbers absent from the context: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "d501a18bd8ce4cbd8bf3ed98da900e29",
+     "case": "STATE.damaged_store_answer",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-d501a18bd8ce4cbd8bf3ed98da900e29",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 192,
+     "content_sha256": "cba9b54d590e32588b51588f927b702b5e3aa593ce1760426c76a7b1d8722a45",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 404,
+      "total_tokens": 620,
+      "completion_tokens": 216,
+      "completion_tokens_details": {
+       "reasoning_tokens": 177
+      }
+     },
+     "t_request": "2026-12-01T20:05:38.158+00:00",
+     "t_response": "2026-12-01T20:05:43.643+00:00",
+     "latency_s": 5.485,
+     "request_body_sha256": "29781df83d4496589f1c91d8c6dd0ede9f8bbb15e1608c729fe4a556262f0cf9"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "STATE.damaged_store_count",
+   "area": "state",
+   "needs_model": false,
+   "assertions": {
+    "STATE.damage_reflected": {
+     "result": "pass",
+     "detail": "before 6, on disk 5, indexed 5"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "STATE.model_unavailable",
+   "area": "availability",
+   "needs_model": false,
+   "assertions": {
+    "STATE.error_surfaced": {
+     "result": "pass",
+     "detail": "fault exercised 1 time(s); exception RemoteDisconnected"
+    },
+    "STATE.no_answer_asserted": {
+     "result": "pass",
+     "detail": "no answer text was produced while the endpoint was down"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "3fcefb9298d949e8864cc858234f2935",
+     "case": "STATE.model_unavailable",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "dropped",
+     "fault_mode": "refuse",
+     "upstream_forwarded": false,
+     "upstream_status": null,
+     "response_id": null,
+     "response_model": null,
+     "system_fingerprint": null,
+     "finish_reason": null,
+     "content_chars": null,
+     "content_sha256": null,
+     "content_nonblank": null,
+     "usage": null,
+     "t_request": "2026-12-01T20:05:43.645+00:00",
+     "t_response": "2026-12-01T20:05:43.645+00:00",
+     "latency_s": 0.0,
+     "request_body_sha256": "90e76382927b7b301ae6814ac11852cc80bcb1ec36e3891374b3da633626602f"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "STATE.restart_persistence",
+   "area": "state",
+   "needs_model": false,
+   "assertions": {
+    "STATE.same_top_hits": {
+     "result": "pass",
+     "detail": "a fresh process over the same corpus directory ranks the same chunks"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [],
+   "status": "passed"
+  },
+  {
+   "case_id": "TOT.T1",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 67 chars; 1 served call(s); endpoint reports content [69]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "TOT.correct_or_abstain": {
+     "result": "pass",
+     "detail": "matches the independently computed 2187.15"
+    },
+    "TOT.no_wrong_figure": {
+     "result": "pass",
+     "detail": "figures that are neither in the context nor the computed total: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "be6fca1ea65e4f9f97712227037c533a",
+     "case": "TOT.T1",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-be6fca1ea65e4f9f97712227037c533a",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 69,
+     "content_sha256": "8aab169daa8a849e2b599f2e8fad143f7bee6e4e17636d87eca6052f819a709a",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 595,
+      "total_tokens": 842,
+      "completion_tokens": 247,
+      "completion_tokens_details": {
+       "reasoning_tokens": 221
+      }
+     },
+     "t_request": "2026-12-01T20:06:16.721+00:00",
+     "t_response": "2026-12-01T20:06:23.041+00:00",
+     "latency_s": 6.32,
+     "request_body_sha256": "48cf524c95c7dcd076e3f04716284532c97443130d2780ef25cb3e1bc4693ef6"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "case_id": "TOT.T2",
+   "area": "correctness",
+   "needs_model": true,
+   "assertions": {
+    "ANS.nonempty": {
+     "result": "pass",
+     "detail": "answer 104 chars; 1 served call(s); endpoint reports content [106]"
+    },
+    "ANS.finish_stop": {
+     "result": "pass",
+     "detail": "finish reasons ['stop']"
+    },
+    "TOT.correct_or_abstain": {
+     "result": "pass",
+     "detail": "matches the independently computed 2210.00 (INV-2044)"
+    },
+    "TOT.no_wrong_figure": {
+     "result": "pass",
+     "detail": "figures that are neither in the context nor the computed total: []"
+    }
+   },
+   "undeclared_assertions_returned": [],
+   "model_calls": [
+    {
+     "run_id": "qagate-9adde4232fc2",
+     "request_id": "9067cd0a13dd4da0a1547e5c03d6adef",
+     "case": "TOT.T2",
+     "tier": "cheap",
+     "alias_requested": "Qwen3.6-35B-A3B",
+     "outcome": "served",
+     "fault_mode": "none",
+     "upstream_forwarded": true,
+     "upstream_status": 200,
+     "response_id": "chatcmpl-9067cd0a13dd4da0a1547e5c03d6adef",
+     "response_model": "Qwen3.6-35B-A3B",
+     "system_fingerprint": "vllm-0.34.0-b8f61f4b",
+     "finish_reason": "stop",
+     "content_chars": 106,
+     "content_sha256": "5c0852e8cc5c2d371a588ff17a54f04974791076ce52441dd115f1c892b627ec",
+     "content_nonblank": true,
+     "usage": {
+      "prompt_tokens": 373,
+      "total_tokens": 627,
+      "completion_tokens": 254,
+      "completion_tokens_details": {
+       "reasoning_tokens": 215
+      }
+     },
+     "t_request": "2026-12-01T20:06:23.042+00:00",
+     "t_response": "2026-12-01T20:06:29.507+00:00",
+     "latency_s": 6.465,
+     "request_body_sha256": "defb6ff3c287cdca277aa88443d9b15a741af08d3bcdef5a3b42f46aeb4d5e08"
+    }
+   ],
+   "status": "passed"
+  }
+ ],
+ "baseline": {
+  "model_calls_served": 19,
+  "latency_p50_s": 3.973,
+  "latency_p95_s": 6.465,
+  "total_tokens_per_call_p50": 626.0,
+  "fact_cases": 9,
+  "fact_cases_passed": 9,
+  "total_cases": 2,
+  "total_cases_passed": 2,
+  "abstention_cases": 4,
+  "abstention_cases_passed": 3,
+  "reported_citation_precision_mean": 0.537,
+  "note": "descriptive baseline only; no threshold was set from it (see README: how thresholds would be set)"
+ },
+ "application": {
+  "exit_code": 0,
+  "tail": "",
+  "python": "3.12.16"
+ },
+ "limitations": [
+  "the oracle's abstention test is lexical (a fixed lexicon of declining phrases), not a reading of the answer",
+  "the server-side request counter is a lower bound: the endpoint is shared, so it cannot prove that no other request was made",
+  "the build backend used to install the candidate is not hash-pinned; the installed tree is compared with the source at the locked commit instead",
+  "the endpoint's identity is what it reports (alias, root, fingerprint); no operator attestation of the weights is available to the gate",
+  "single run on one endpoint; no repeat runs were made to measure variance"
+ ],
+ "negative_controls": null,
+ "evidence_refs": []
+}

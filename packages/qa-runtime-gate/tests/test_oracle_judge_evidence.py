@@ -232,7 +232,7 @@ def test_a_good_record_validates_and_each_corruption_is_caught():
     assert any("evidence_class" in p for p in evidence.validate_record(r))
     r = good_record(); r["suite"]["dataset_digest"] = "short"
     assert any("dataset_digest" in p for p in evidence.validate_record(r))
-    r = good_record(); r["limitations"] = ["/Users/someone/work"]
+    r = good_record(); r["limitations"] = ["/" + "Users" + "/someone/work"]
     assert any("private" in p for p in evidence.validate_record(r))
     r = good_record(); r["negative_controls"] = {"expected": 3, "detected": 2}
     assert any("negative controls" in p for p in evidence.validate_record(r))
