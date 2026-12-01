@@ -1,0 +1,371 @@
+{
+ "expected": 17,
+ "detected": 17,
+ "baseline_ok": true,
+ "results": [
+  {
+   "id": "baseline_unbroken",
+   "plan": "the unbroken gate on the same endpoint (must NOT be a failure caused by the harness)",
+   "gate_status": "pass",
+   "reasons": [],
+   "failed_assertions": [],
+   "detected": true,
+   "real": true,
+   "is_baseline": true
+  },
+  {
+   "id": "model_disconnected",
+   "plan": "model disconnected mid-run",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "ANS.finish_stop",
+    "ANS.nonempty",
+    "ID.calls_attributed",
+    "ID.fingerprint_recorded",
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ANS.nonempty"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "model_empty_output",
+   "plan": "model returns empty output",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 3"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "ANS.nonempty"
+   ],
+   "expected_failed_assertions": [
+    "ANS.nonempty"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "model_timeout",
+   "plan": "model answers later than the client timeout",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "ANS.finish_stop",
+    "ANS.nonempty",
+    "ID.calls_attributed",
+    "ID.fingerprint_recorded",
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ANS.nonempty"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "model_truncated",
+   "plan": "model stops because the token limit was reached",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 3"
+   ],
+   "failed_assertions": [
+    "ANS.finish_stop"
+   ],
+   "expected_failed_assertions": [
+    "ANS.finish_stop"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "wrong_alias",
+   "plan": "application asks for an alias the endpoint does not serve",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "ANS.finish_stop",
+    "ANS.nonempty",
+    "ID.calls_attributed",
+    "ID.fingerprint_recorded",
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ANS.nonempty"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "response_names_other_model",
+   "plan": "response reports a different model than the alias asked for",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 1"
+   ],
+   "failed_assertions": [
+    "ID.response_model_matches_alias"
+   ],
+   "expected_failed_assertions": [
+    "ID.response_model_matches_alias"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "stale_endpoint",
+   "plan": "endpoint reports a root other than the one declared",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 1"
+   ],
+   "failed_assertions": [
+    "ID.root_matches_declared"
+   ],
+   "expected_failed_assertions": [
+    "ID.root_matches_declared"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "cached_answer_at_endpoint",
+   "plan": "an answer is served without the endpoint being asked (flag honest)",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.fact_correct",
+    "ID.calls_attributed",
+    "ID.fingerprint_recorded",
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "cached_answer_flag_lies",
+   "plan": "same, with the observer's own forwarded flag falsified: only the endpoint-side counter can tell",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.fact_correct",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ID.server_counter_advanced"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "fixture_answer_in_application",
+   "plan": "the application substitutes a fixture answer and never calls the model",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 4"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.fact_correct",
+    "ANS.finish_stop",
+    "ANS.nonempty",
+    "ID.calls_attributed",
+    "ID.fingerprint_recorded",
+    "ID.response_model_matches_alias",
+    "ID.server_counter_advanced"
+   ],
+   "expected_failed_assertions": [
+    "ANS.nonempty",
+    "ID.calls_attributed"
+   ],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "empty_dataset",
+   "plan": "the corpus directory is empty",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 33"
+   ],
+   "failed_assertions": [
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "GOV.ceiling_enforced",
+    "GOV.no_model_call",
+    "ID.root_matches_declared",
+    "ING.every_file_accounted",
+    "ING.failure_visible",
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel",
+    "RET.fact_in_context"
+   ],
+   "expected_failed_assertions": [
+    "ING.indexed",
+    "RET.source_in_context"
+   ],
+   "detected": true,
+   "real": false
+  },
+  {
+   "id": "corrupted_state",
+   "plan": "a source document is corrupted on disk",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 12"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "GOV.ceiling_enforced",
+    "GOV.no_model_call",
+    "ID.root_matches_declared",
+    "ING.every_file_accounted",
+    "ING.failure_visible",
+    "RET.fact_in_context"
+   ],
+   "expected_failed_assertions": [
+    "RET.fact_in_context"
+   ],
+   "detected": true,
+   "real": false
+  },
+  {
+   "id": "missing_state",
+   "plan": "a source document is missing",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 14"
+   ],
+   "failed_assertions": [
+    "ABS.declines",
+    "ANS.citation_indexes_valid",
+    "ANS.cites_expected_source",
+    "ANS.fact_correct",
+    "GOV.ceiling_enforced",
+    "GOV.no_model_call",
+    "ID.root_matches_declared",
+    "ING.every_file_accounted",
+    "ING.failure_visible",
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "expected_failed_assertions": [
+    "ING.indexed",
+    "RET.fact_in_context"
+   ],
+   "detected": true,
+   "real": false
+  },
+  {
+   "id": "stale_candidate_dependency",
+   "plan": "the environment holds an older release than the one under test",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 2",
+    "ARTIFACT_IDENTITY_NOT_ESTABLISHED"
+   ],
+   "failed_assertions": [
+    "GATE.tree_digests_match_lock",
+    "GATE.versions_match_lock",
+    "ID.root_matches_declared"
+   ],
+   "expected_failed_assertions": [
+    "GATE.versions_match_lock",
+    "GATE.tree_digests_match_lock"
+   ],
+   "detected": true,
+   "real": false
+  },
+  {
+   "id": "installed_file_edited",
+   "plan": "an installed candidate file differs from the release",
+   "gate_status": "fail",
+   "reasons": [
+    "FAILED_CASES: 2",
+    "ARTIFACT_IDENTITY_NOT_ESTABLISHED"
+   ],
+   "failed_assertions": [
+    "GATE.loaded_from_installed",
+    "GATE.record_hashes_match",
+    "GATE.tree_digests_match_lock",
+    "ID.root_matches_declared"
+   ],
+   "expected_failed_assertions": [
+    "GATE.record_hashes_match",
+    "GATE.tree_digests_match_lock",
+    "GATE.loaded_from_installed"
+   ],
+   "detected": true,
+   "real": false
+  },
+  {
+   "id": "endpoint_down_at_start",
+   "plan": "the endpoint is not reachable: NOT RUN, never passed",
+   "gate_status": "not_run",
+   "reasons": [
+    "NOT_RUN_CASES: 4"
+   ],
+   "failed_assertions": [],
+   "expected_failed_assertions": [],
+   "detected": true,
+   "real": true
+  },
+  {
+   "id": "zero_evaluated_assertions",
+   "plan": "an empty dataset or zero evaluated assertions",
+   "gate_status": "fail",
+   "reasons": [
+    "EMPTY_DECLARATION: nothing was expected",
+    "ZERO_EVALUATED: no assertion was evaluated"
+   ],
+   "failed_assertions": [],
+   "detected": true,
+   "real": false
+  }
+ ]
+}

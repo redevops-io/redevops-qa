@@ -1,0 +1,24 @@
+[project]
+name = "redevops-qa-runtime-gate"
+version = "0.1.0.dev0"
+description = "Release gate: qualify a Context Runtime release through a downstream application installed from the exact released artifacts, with real inference, an independent oracle and negative controls"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-AGPL-3.0-or-later-with-Commons-Clause"
+license-files = ["LICENSE*"]      # the family licence texts; copied next to this file by the bundle builder when a wheel is built
+# Standard library only. The candidate (context-runtime) and its libraries are installed into a separate, fresh environment by the gate itself,
+# from the hash-locked files under src/qa_runtime_gate/data/candidates; this package imports none of them.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qa_runtime_gate = ["data/*.json", "data/candidates/*"]

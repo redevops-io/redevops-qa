@@ -1,0 +1,33 @@
+{
+ "schema": "redevops-qa/runtime-gate-candidate",
+ "version": 1,
+ "id": "context-runtime-0.5.1",
+ "python": "3.12",
+ "components": [
+  {
+   "name": "context-runtime",
+   "dist": "context-runtime",
+   "version": "0.5.1",
+   "package": "context_runtime",
+   "repo": "https://github.com/redevops-io/context-runtime.git",
+   "tag": "v0.5.1",
+   "commit": "e2e9f616448e906a65515f2c7cdfb725b20dd75e",
+   "tree_sha256": "956c14634bd61035e9267aa2cee0273e0c3a607cc3f522215bffa7e62dbabb14",
+   "role": "candidate"
+  },
+  {
+   "name": "agent-harness",
+   "dist": "agent-harness",
+   "version": "0.2.0",
+   "package": "agent_harness",
+   "repo": "https://github.com/redevops-io/agent-harness.git",
+   "tag": "",
+   "commit": "1259d1b338e80414b32b863bcc97a0db93db8cd2",
+   "tree_sha256": "e93873e585be2b45988b04591335d892a889e1a68a2101e0025d28a56be06498",
+   "role": "dependency-of-candidate"
+  }
+ ],
+ "third_party_lock": "cr-thirdparty.lock",
+ "third_party_lock_sha256": "954be541f27e1693826bb0dcbfcd90c72cc40efa250d181304d13d244c2f8362",
+ "allowed_other_distributions": []
+}

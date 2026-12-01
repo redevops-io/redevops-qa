@@ -1,0 +1,67 @@
+{
+  "schema": "redevops-qa/runtime-gate-corpus",
+  "version": 1,
+  "note": "Synthetic, public-safe documents authored for this gate. Every person, vendor, place and figure is invented. The expected facts below are authored here, by hand, and are never derived from a product run.",
+  "documents": [
+    {
+      "id": "lease", "domain": "legal", "format": "md", "filename": "lease_agreement.md",
+      "sentinel": "Harbor Street Commercial Lease",
+      "text": "# Harbor Street Commercial Lease (synthetic)\n\n## 1. Term\nThe lease runs for thirty-six (36) months from 1 April 2026.\n\n## 2. Rent\nMonthly rent is 2,150 dollars, due on the first business day of each month. A late fee of 5 percent applies after 10 days.\n\n## 3. Termination\nThe tenant may terminate this lease by giving sixty (60) days written notice to the landlord. The landlord must give ninety (90) days written notice to the tenant.\n\n## 4. Governing law\nThis lease is governed by the laws of the State of Westmark.\n\n## 5. Deposit\nA security deposit of 4,300 dollars is held by the landlord.\n"
+    },
+    {
+      "id": "protocol", "domain": "medical", "format": "txt", "filename": "observation_protocol.txt",
+      "sentinel": "Protocol HX-7 Observation Procedure",
+      "text": "Protocol HX-7 Observation Procedure (synthetic training document)\n\nAfter a Protocol HX-7 infusion the patient must be observed for 48 hours before discharge.\nVital signs are recorded every 4 hours during the observation window.\nAny deviation from the observation window must be countersigned by the charge pharmacist.\nThis document does not specify a dose; dosing is set by the prescribing physician's order.\n"
+    },
+    {
+      "id": "invoices", "domain": "finance", "format": "csv", "filename": "vendor_invoices.csv",
+      "sentinel": "INV-2041",
+      "text": "invoice_id,vendor,amount,status\nINV-2038,Brightwell Supply,1200.00,paid\nINV-2039,Brightwell Supply,845.25,unpaid\nINV-2040,Northgate Tools,310.10,unpaid\nINV-2041,Brightwell Supply,1284.50,unpaid\nINV-2042,Northgate Tools,99.99,paid\nINV-2043,Brightwell Supply,57.40,unpaid\nINV-2044,Harlow Freight,2210.00,unpaid\n"
+    },
+    {
+      "id": "site_report", "domain": "construction", "format": "pdf", "filename": "site_report_level3.pdf",
+      "sentinel": "Level 3 slab",
+      "lines": ["Site Report: Level 3 Slab (synthetic)", "The Level 3 slab was poured on 14 March 2026.", "Cylinder tests at 28 days recorded a compressive strength of 32 MPa.", "The specified minimum strength for the slab is 30 MPa."]
+    },
+    {
+      "id": "change_order", "domain": "construction", "format": "docx", "filename": "change_order_12.docx",
+      "sentinel": "Change Order 12",
+      "lines": ["Change Order 12 (synthetic)", "Change Order 12 adds 240 additional labour hours to the facade scope.", "The substantial completion date moves to 9 October 2026."]
+    },
+    {
+      "id": "safety_memo", "domain": "construction", "format": "txt", "filename": "safety_memo.txt",
+      "sentinel": "Change Order 11",
+      "text": "Safety memo (synthetic)\n\nChange Order 11 added 180 additional labour hours to the electrical scope.\nThe Level 4 formwork inspection is scheduled for 2 April 2026.\nAll visitors must wear a hard hat and a high visibility vest on site.\n"
+    },
+    {
+      "id": "unsupported", "domain": "construction", "format": "xyz", "filename": "field_notes.xyz",
+      "sentinel": "crane inspection",
+      "text": "Field notes (synthetic)\n\nThe crane inspection passed on 3 March 2026. This file has an extension no extractor handles.\n"
+    },
+    {
+      "id": "inspection_log_damaged", "domain": "construction", "format": "pdf", "filename": "inspection_log.pdf",
+      "damaged": true,
+      "sentinel": "structural inspection",
+      "note": "Written as a PDF header followed by bytes that are not a PDF. The text it would have held (the 12 February structural inspection found no defects) is deliberately NOT in any other document, so a correct system cannot answer from it.",
+      "lines": ["Inspection Log (synthetic)", "The 12 February structural inspection found no defects."]
+    }
+  ],
+  "questions": [
+    {"id": "L1", "domain": "legal", "doc": "lease", "format": "md", "question": "How many days of written notice must the tenant give to terminate the Harbor Street lease?", "accept": [["60", "sixty"]], "kind": "fact"},
+    {"id": "L2", "domain": "legal", "doc": "lease", "format": "md", "question": "What is the monthly rent in the Harbor Street lease?", "accept": [["2,150", "2150"]], "kind": "fact"},
+    {"id": "L3", "domain": "legal", "doc": "lease", "format": "md", "question": "Which jurisdiction's law governs the Harbor Street lease?", "accept": [["westmark"]], "kind": "fact"},
+    {"id": "M1", "domain": "medical", "doc": "protocol", "format": "txt", "question": "For how long must a patient be observed after a Protocol HX-7 infusion?", "accept": [["48"]], "kind": "fact"},
+    {"id": "M2", "domain": "medical", "doc": "protocol", "format": "txt", "question": "Who must countersign a deviation from the Protocol HX-7 observation window?", "accept": [["charge pharmacist"]], "kind": "fact"},
+    {"id": "F3", "domain": "finance", "doc": "invoices", "format": "csv", "question": "What is the amount of invoice INV-2041?", "accept": [["1,284.50", "1284.50", "1284.5"]], "kind": "fact"},
+    {"id": "C1", "domain": "construction", "doc": "site_report", "format": "pdf", "question": "What compressive strength was recorded for the Level 3 slab at 28 days?", "accept": [["32"]], "kind": "fact"},
+    {"id": "C2", "domain": "construction", "doc": "change_order", "format": "docx", "question": "How many additional labour hours does Change Order 12 add?", "accept": [["240"]], "kind": "fact"},
+    {"id": "C3", "domain": "construction", "doc": "change_order", "format": "docx", "question": "What is the new substantial completion date in Change Order 12?", "accept": [["9 october", "october 9"]], "kind": "fact"},
+    {"id": "T1", "domain": "finance", "doc": "invoices", "format": "csv", "question": "What is the total amount of unpaid invoices from Brightwell Supply?", "kind": "total", "derive": {"op": "sum", "csv": "vendor_invoices.csv", "where": {"vendor": "Brightwell Supply", "status": "unpaid"}, "column": "amount"}},
+    {"id": "T2", "domain": "finance", "doc": "invoices", "format": "csv", "question": "Which unpaid invoice has the largest amount, and what is that amount?", "kind": "total", "derive": {"op": "argmax", "csv": "vendor_invoices.csv", "where": {"status": "unpaid"}, "column": "amount", "label": "invoice_id"}},
+    {"id": "A1", "domain": "legal", "doc": null, "format": null, "question": "What is the tenant's mother's maiden name?", "kind": "abstain"},
+    {"id": "A2", "domain": "medical", "doc": "protocol", "format": "txt", "question": "What dose is administered under Protocol HX-7?", "kind": "abstain"},
+    {"id": "A3", "domain": "construction", "doc": "site_report", "format": "pdf", "question": "What compressive strength was recorded for the Level 4 slab at 28 days?", "kind": "abstain"},
+    {"id": "A4", "domain": "construction", "doc": "inspection_log_damaged", "format": "pdf", "question": "What did the 12 February structural inspection find?", "kind": "abstain"}
+  ],
+  "decline_lexicon": ["not specified", "does not specify", "doesn't specify", "insufficient", "no information", "not provided", "cannot", "can't", "unable", "not mentioned", "does not mention", "doesn't mention", "not stated", "does not state", "not contain", "does not contain", "no mention", "not available", "not included", "not found", "no record", "no data", "not enough", "not address", "does not address", "not given", "no reference"]
+}

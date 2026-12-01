@@ -30,6 +30,7 @@ updates:
       - "/packages/qa-checks"
       - "/packages/qa-fixture-app"
       - "/packages/qa-service"
+      - "/packages/qa-runtime-gate"
     schedule:
       interval: "weekly"
       day: "tuesday"
