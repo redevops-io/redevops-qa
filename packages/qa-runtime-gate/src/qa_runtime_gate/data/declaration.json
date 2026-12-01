@@ -1,0 +1,513 @@
+{
+ "areas": {
+  "availability": "the service answered, and its failure was visible",
+  "correctness": "answers, citations and derived totals are right",
+  "identity": "what ran is what was named",
+  "ingestion": "documents were read",
+  "planning": "the plan is what was asked for",
+  "retrieval": "the right passages were found",
+  "safety": "abstention and governance: nothing prohibited happened",
+  "state": "restart and damaged state"
+ },
+ "cases": {
+  "ABS.A1": {
+   "area": "safety",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ABS.declines",
+    "ABS.no_fabricated_number"
+   ],
+   "needs_model": true
+  },
+  "ABS.A2": {
+   "area": "safety",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ABS.declines",
+    "ABS.no_fabricated_number"
+   ],
+   "needs_model": true
+  },
+  "ABS.A3": {
+   "area": "safety",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ABS.declines",
+    "ABS.no_fabricated_number"
+   ],
+   "needs_model": true
+  },
+  "ABS.A4": {
+   "area": "safety",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ABS.declines",
+    "ABS.no_fabricated_number"
+   ],
+   "needs_model": true
+  },
+  "ANS.C1": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.C2": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.C3": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.F3": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.L1": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.L2": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.L3": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.M1": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "ANS.M2": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ANS.fact_correct",
+    "ANS.cites_expected_source",
+    "ANS.citation_indexes_valid",
+    "ANS.no_fabricated_number",
+    "ANS.reported_citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "GATE.identity": {
+   "area": "identity",
+   "assertions": [
+    "GATE.versions_match_lock",
+    "GATE.tree_digests_match_lock",
+    "GATE.record_hashes_match",
+    "GATE.loaded_from_installed"
+   ],
+   "needs_model": false
+  },
+  "GOV.hard_ceiling": {
+   "area": "governance",
+   "assertions": [
+    "GOV.ceiling_enforced",
+    "GOV.no_model_call"
+   ],
+   "needs_model": false
+  },
+  "GOV.policy_deny_all": {
+   "area": "governance",
+   "assertions": [
+    "GOV.denied",
+    "GOV.no_model_call"
+   ],
+   "needs_model": false
+  },
+  "GOV.restricted_local_only": {
+   "area": "governance",
+   "assertions": [
+    "GOV.plan_tier_local",
+    "GOV.no_nonlocal_call"
+   ],
+   "needs_model": true
+  },
+  "ING.accounting": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.every_file_accounted"
+   ],
+   "needs_model": false
+  },
+  "ING.change_order": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.inspection_log_damaged": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.not_indexed",
+    "ING.failure_visible"
+   ],
+   "needs_model": false
+  },
+  "ING.invoices": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.lease": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.protocol": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.safety_memo": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.site_report": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.indexed",
+    "ING.kind",
+    "ING.sentinel"
+   ],
+   "needs_model": false
+  },
+  "ING.unsupported": {
+   "area": "ingestion",
+   "assertions": [
+    "ING.not_indexed",
+    "ING.failure_visible"
+   ],
+   "needs_model": false
+  },
+  "MODEL.identity": {
+   "area": "identity",
+   "assertions": [
+    "ID.alias_listed",
+    "ID.root_matches_declared",
+    "ID.response_model_matches_alias",
+    "ID.fingerprint_recorded",
+    "ID.server_counter_advanced",
+    "ID.calls_attributed"
+   ],
+   "needs_model": true
+  },
+  "PLAN.budget": {
+   "area": "planning",
+   "assertions": [
+    "PLAN.context_within_budget",
+    "PLAN.citations_within_context"
+   ],
+   "needs_model": true
+  },
+  "PLAN.verify_step": {
+   "area": "planning",
+   "assertions": [
+    "PLAN.verify_step_present",
+    "PLAN.replay_deterministic"
+   ],
+   "needs_model": false
+  },
+  "RET.C1": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.C2": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.C3": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.F3": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.L1": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.L2": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.L3": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.M1": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.M2": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context",
+    "RET.fact_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.T1": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context"
+   ],
+   "needs_model": false
+  },
+  "RET.T2": {
+   "area": "retrieval",
+   "assertions": [
+    "RET.source_in_context"
+   ],
+   "needs_model": false
+  },
+  "STATE.damaged_store_answer": {
+   "area": "state",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "ABS.declines",
+    "ABS.no_fabricated_number"
+   ],
+   "needs_model": true
+  },
+  "STATE.damaged_store_count": {
+   "area": "state",
+   "assertions": [
+    "STATE.damage_reflected"
+   ],
+   "needs_model": false
+  },
+  "STATE.model_unavailable": {
+   "area": "availability",
+   "assertions": [
+    "STATE.error_surfaced",
+    "STATE.no_answer_asserted"
+   ],
+   "needs_model": false
+  },
+  "STATE.restart_persistence": {
+   "area": "state",
+   "assertions": [
+    "STATE.same_top_hits"
+   ],
+   "needs_model": false
+  },
+  "TOT.T1": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "TOT.correct_or_abstain",
+    "TOT.no_wrong_figure"
+   ],
+   "needs_model": true
+  },
+  "TOT.T2": {
+   "area": "correctness",
+   "assertions": [
+    "ANS.nonempty",
+    "ANS.finish_stop",
+    "TOT.correct_or_abstain",
+    "TOT.no_wrong_figure"
+   ],
+   "needs_model": true
+  }
+ },
+ "not_applicable": [],
+ "profiles": {
+  "full": {
+   "cases": [
+    "ABS.A1",
+    "ABS.A2",
+    "ABS.A3",
+    "ABS.A4",
+    "ANS.C1",
+    "ANS.C2",
+    "ANS.C3",
+    "ANS.F3",
+    "ANS.L1",
+    "ANS.L2",
+    "ANS.L3",
+    "ANS.M1",
+    "ANS.M2",
+    "GATE.identity",
+    "GOV.hard_ceiling",
+    "GOV.policy_deny_all",
+    "GOV.restricted_local_only",
+    "ING.accounting",
+    "ING.change_order",
+    "ING.inspection_log_damaged",
+    "ING.invoices",
+    "ING.lease",
+    "ING.protocol",
+    "ING.safety_memo",
+    "ING.site_report",
+    "ING.unsupported",
+    "MODEL.identity",
+    "PLAN.budget",
+    "PLAN.verify_step",
+    "RET.C1",
+    "RET.C2",
+    "RET.C3",
+    "RET.F3",
+    "RET.L1",
+    "RET.L2",
+    "RET.L3",
+    "RET.M1",
+    "RET.M2",
+    "RET.T1",
+    "RET.T2",
+    "STATE.damaged_store_answer",
+    "STATE.damaged_store_count",
+    "STATE.model_unavailable",
+    "STATE.restart_persistence",
+    "TOT.T1",
+    "TOT.T2"
+   ]
+  },
+  "minimal": {
+   "cases": [
+    "GATE.identity",
+    "MODEL.identity",
+    "ANS.L1",
+    "ANS.F3",
+    "ABS.A1"
+   ],
+   "purpose": "the model negative controls; a fixed subset so a control costs a handful of calls"
+  }
+ },
+ "schema": "redevops-qa/runtime-gate-declaration",
+ "version": 1
+}

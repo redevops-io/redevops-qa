@@ -15,6 +15,7 @@ testpaths = [
     "packages/qa-evidence/tests",
     "packages/qa-runner/tests",
     "packages/qa-service/tests",
+    "packages/qa-runtime-gate/tests",
 ]
 pythonpath = [
     "packages/qa-bridge/src",
@@ -29,6 +30,7 @@ pythonpath = [
     "packages/qa-fixture-app/src",
     "packages/qa-runner/src",
     "packages/qa-service/src",
+    "packages/qa-runtime-gate/src",
 ]
 # The real-browser lane (tests/browser in the browser-backed packages) is never collected by the offline suite: it needs
 # Playwright and Chromium and runs only in its own CI job, which names those directories explicitly.
