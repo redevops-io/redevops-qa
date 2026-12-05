@@ -24,6 +24,9 @@ concurrency:
 jobs:
   images:
     runs-on: ubuntu-24.04
+    # The publishing job runs in the protected `release` environment (deployment policy: main and v* tags), so a run dispatched
+    # from any other branch stops before the job starts, whatever that branch's copy of the guard step says.
+    environment: release
     timeout-minutes: 120
     strategy:
       fail-fast: false
