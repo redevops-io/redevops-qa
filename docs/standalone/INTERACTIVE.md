@@ -1,0 +1,9 @@
+# QA workflow reviews
+
+Open a run and choose **Review release** for target, coverage, diagnosis, frozen request, progress and verification. **Compare runs** uses other runs from the latest 100 returned for that target and profile. A baseline is a comparison record. It cannot grant approval. The current step is in the run URL. Reloading re-reads the API. Select Refresh for a new snapshot or return to the run for streaming progress.
+
+The QA service remains the source of targets, availability, events, artifacts and outcomes. The browser checks the selected evidence download against its reported SHA-256 before showing a text preview. Use Evidence and verification for large files, images, the report and the bundle. Run the offline verifier in the standalone smoke script for independent recomputation. Bundle acceptance alone says nothing about the correctness of the product. External Sentinel journeys keep their existing CORROBORATED ceiling. The local review opens the existing New run form for a rerun and preserves all service approvals.
+
+The renderer and tokens are vendored from Projects under aos.interactive-view/v1. No external script is required. The local console does not establish a conversation. With a configured Projects QA product ask Sidekick for a specific run and open its review there to ask a step question.
+
+For a Linux browser lane exercise the shipped Compose smoke with QA_SMOKE_RUNS="browser:none browser:settings", QA_SMOKE_UI=1 and QA_E2E_PROFILE=fixture-browser. Set QA_E2E_SHOTS to a private directory. This covers a working browser run, seeded settings failure, selected assertion, restored step, baseline comparison, offline evidence recheck and service restart. The service browser suite uses a scripted runner and separately covers 320, 390, 834 and desktop widths. See SENTINEL.md for the real external application qualification.

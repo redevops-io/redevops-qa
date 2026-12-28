@@ -208,3 +208,37 @@ def test_the_report_page_the_product_generates_opens_as_its_own_document_without
     assert wait_idle(srv.store, 20)
     resp = pg.page.request.get(pg.base + f"/v1/runs/{run['id']}/report?format=html")
     assert resp.status == 200 and "default-src 'none'" in resp.headers["content-security-policy"] and "<script" not in resp.text()
+
+
+@pytest.mark.parametrize("width", [320, 390, 834, 1440])
+def test_interactive_review_observes_run_without_repeating_it(ui, width):
+    srv, client, pg = ui(width=width)
+    pg.signin("olivia-op")
+    page = pg.page
+    page.get_by_role("link", name="New run").click()
+    page.get_by_label("Test profile", exact=True).select_option("fixture-browser")
+    page.get_by_label("Seeded defect", exact=False).select_option("discount")
+    page.get_by_role("button", name="Start run").click()
+    page.get_by_text("FAILED", exact=True).first.wait_for(timeout=15000)
+    assert wait_idle(srv.store, 10)
+    writes = []
+    page.on("request", lambda req: writes.append(req.url) if req.method != "GET" else None)
+    page.get_by_role("button", name="Review release").click()
+    pane = page.get_by_role("dialog")
+    expect(pane).to_contain_text("FAILED")
+    pane.locator("[data-step=diagnose]").click()
+    pane.get_by_label("Filter Diagnose").fill("bundle-manifest")
+    pane.get_by_role("button", name="bundle-manifest.json").click()
+    expect(pane.locator(".iv-detail")).to_contain_text("sha256")
+    assert pg.overflow()[0] == width
+    pg.shot(f"diagnosis-{width}")
+    page.reload()
+    pane.locator("[data-step=diagnose][aria-current=step]").wait_for()
+    pane.locator("[data-step=verify]").click()
+    expect(pane).to_contain_text("Bundle integrity")
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("button", name="Review release")).to_be_focused()
+    page.get_by_role("button", name="Compare runs").click()
+    expect(pane.get_by_label("Baseline run")).to_be_disabled()
+    assert not writes and len(srv.store.list()["items"]) == 1
+    no_problems(pg)
