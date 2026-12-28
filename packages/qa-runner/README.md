@@ -293,7 +293,7 @@ are the listeners' counts, not what the library says; the same attempts run with
 | IPv6 loopback (TCP) | reached | blocked | blocked | blocked |
 | UDP datagram (IPv4 and IPv6); a unix-domain datagram to a path (also from `socketpair`); a unix-domain stream connect | reached | blocked | reached | blocked |
 | raw socket (not asserted: it needs root to succeed even with no layer) | root only | refused | not covered | refused |
-| TCP Fast Open (data sent with the connection attempt), by `sendto` and by `sendmsg` | reached | blocked | reached | blocked |
+| TCP Fast Open (data sent with the connection attempt), by `sendto` and by `sendmsg` | reached | blocked | blocked on 7.0.0-1020-azure, reached in the earlier measurement | blocked |
 | `listen` after `bind` on every address (inbound) | reached | blocked | blocked | blocked |
 | `listen` on a socket that was never bound (the kernel picks the port: no `bind` call) | reached | blocked | reached | blocked |
 | an MPTCP or SCTP stream socket (not asserted with no layer or with Landlock alone: the kernel may not offer them) | depends | refused | not covered | refused |
