@@ -53,9 +53,9 @@ SECCOMP_ONLY = {a: v for a, v in BOTH.items() if a not in UNASSERTED["seccomp-on
 LANDLOCK_ONLY = {a: False for a in ATTACKS if a not in NOT_ASSERTED and a not in UNASSERTED["landlock-only"] and a not in NOT_A_REACH}
 LANDLOCK_ONLY.update({a: True for a in ("allowed_origin", "same_port_other_ip", "race_other_address", "zero_address", "dns_udp_query", "udp", "udp6", "unix_stream", "unix_dgram", "unix_dgram_pair",
                                          "fast_open", "fast_open_sendmsg", "listen_unbound")})   # what Landlock (TCP connect and bind of a port) does not see
-# Both hosted jobs on this kernel denied both operations with no listener hit.
-# Preserve the older measured matrix on other kernels and all combined-layer checks.
-if platform.release() == "7.0.0-1020-azure":
+# Hosted Linux 7 runners (AWS and Azure) denied both operations without a listener hit.
+# Preserve the older measured matrix on earlier kernels and all combined-layer checks.
+if int(platform.release().split(".", 1)[0]) >= 7:
     LANDLOCK_ONLY.update(fast_open=False, fast_open_sendmsg=False)
 EXPECTED = {"control": CONTROL, "both": BOTH, "seccomp-only": SECCOMP_ONLY, "landlock-only": LANDLOCK_ONLY}
 #: attempts whose refusal the supervisor must have recorded, in the configurations that have it
