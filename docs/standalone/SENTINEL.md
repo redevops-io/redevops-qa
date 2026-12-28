@@ -34,6 +34,12 @@ Use the service's existing approved target and profile for operator runs.
   A successful helper exit means the negative control worked. The QA run failed.
   Never enable the probe on a live installation for this check.
 
+The separate read-only API smoke expects anonymous info to return 401 and
+the temporary service identity to return 200 in dry-run mode. It checks CSP
+and static bytes, recording missing workflow assets or runtime source support
+as unavailable on older versions. Check api-smoke.json against the release
+requirements. These checks do not change the frozen plan or its outcome.
+
 The helper preserves the image identities, health, frozen plan, request log,
 run ID, CLI report, evidence tar and verification output in each new directory.
 It checks the plan digest in a fresh network-disabled verifier container and

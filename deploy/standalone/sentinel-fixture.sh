@@ -35,6 +35,38 @@ if not fixture and h.get("connected") is not False:
     raise SystemExit("Enforcement negative control must have no CrowdSec source")
 print(json.dumps(h, sort_keys=True))
 PY
+# A separate read-only release smoke. This is outside the browser plan and its outcome.
+dc exec -T sentinel python - <<'PY' > "$out/api-smoke.json"
+import hashlib, json, os, pathlib, urllib.error, urllib.request as u
+
+base = "http://127.0.0.1:8203"
+path = base + "/api/v1/info"
+try:
+    u.urlopen(path, timeout=5)
+except urllib.error.HTTPError as error:
+    if error.code != 401:
+        raise
+else:
+    raise SystemExit("Unauthenticated info request accepted")
+headers = {"X-Control-Token": os.environ["AGENTIC_OS_CONTROL_TOKEN"]}
+info = json.load(u.urlopen(u.Request(path, headers=headers), timeout=8))
+if info["mode"]["block_enabled"] or not info["mode"]["dry_run"]:
+    raise SystemExit("Unsafe fixture settings")
+assets = {}
+for name in ("index.html", "workflow.js", "workflow.css"):
+    file = pathlib.Path("/app/edge_sentinel/ui") / name
+    if not file.exists() and name.startswith("workflow."):
+        assets[name] = "unavailable"
+        continue
+    with u.urlopen(base + "/ui/" + name, timeout=4) as response:
+        data = response.read()
+        csp = response.headers.get("Content-Security-Policy", "")
+        if not data or data != file.read_bytes() or "default-src 'none'" not in csp:
+            raise SystemExit(f"Unexpected static asset or CSP: {name}")
+        assets[name] = hashlib.sha256(data).hexdigest()
+print(json.dumps(dict(anonymous=401, authenticated=200, version=info["version"], mode=info["mode"],
+                      runtime_sources=info.get("runtime_sources", "unavailable"), assets=assets), sort_keys=True))
+PY
 run_id="r$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 3)"
 echo "$run_id" > "$out/run-id"
 cli() { dc exec -T qa sh -c 'exec env -i PATH="$PATH" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PLAYWRIGHT_BROWSERS_PATH="$PLAYWRIGHT_BROWSERS_PATH" redevops-qa "$@"' runner "$@"; }
@@ -58,7 +90,7 @@ else
   grep -Fq 'frozen 2 = verified 1 + failed 1 + inconclusive 0 + unaccounted 0' "$out/run.txt"
   grep -Fq 'GET /enforcement/203.0.113.7 HTTP/1.1" 503' "$out/requests.txt"
 fi
-if grep -vE '"GET /(readyz|health|enforcement/203\.0\.113\.7) HTTP/' "$out/requests.txt"; then exit 1; fi
+if grep -vE '"GET /(readyz|health|api/v1/info|ui/(index\.html|workflow\.(js|css))|enforcement/203\.0\.113\.7) HTTP/' "$out/requests.txt"; then exit 1; fi
 cli pack "/data/qualification/$run_id" > "$out/evidence.tar"
 # Verify in a fresh, disconnected container. Pipe bytes over stdin, avoiding host bind mounts or world-readable evidence.
 verify() {
