@@ -8,7 +8,7 @@ FILES = sorted(p for p in UI.iterdir() if p.is_file())
 
 
 def test_the_interface_has_the_files_it_needs_and_nothing_else():
-    assert [p.name for p in FILES] == ["app.css", "app.js", "index.html"]
+    assert [p.name for p in FILES] == ["app.css", "app.js", "index.html", "workflow.css", "workflow.js"]
 
 
 def test_no_forbidden_construct_in_any_interface_file():
@@ -25,4 +25,4 @@ def test_no_third_party_url_font_or_image_and_every_load_is_same_origin():
         assert not re.search(r"https?://(?!127\.0\.0\.1|localhost)", re.sub(r"placeholder=\"http://127\.0\.0\.1:8203\"", "", text)), f.name
         assert "@import" not in text and "@font-face" not in text and "url(" not in text
     html = (UI / "index.html").read_text(encoding="utf-8")
-    assert re.findall(r'(?:src|href)="([^"#]+)"', html) == ["/ui/app.css", "/ui/app.js"]
+    assert re.findall(r'(?:src|href)="([^"#]+)"', html) == ["/ui/app.css", "/ui/workflow.css", "/ui/app.js"]

@@ -9,8 +9,8 @@ Licence: source-available under the family licence (AGPL-3.0-or-later with the C
 
 * **It is** the product as it exists: `doctor`, `freeze`, `run`, `demo`, `verify`, `report`, `inspect`, `pack` and `anchor` of the `redevops-qa` command, plus `redevops-qa-service`
   ([packages/qa-service](../../packages/qa-service/README.md)), which starts one of the shipped plans, keeps the evidence bundle it writes, and serves its report and verification.
-* **It runs against the fixture app only.** `run` and `demo` start the fixture app that ships with the runner on the container's loopback; no external application can be pointed at
-  the product yet (audit item P2-1 is design work, see [P2_1_EXTERNAL_TARGET_DESIGN.md](../P2_1_EXTERNAL_TARGET_DESIGN.md)). The service has no way to name a target or a file.
+* **Targets** include the bundled fixture app and supported registered loopback targets. See the [isolated Edge Sentinel qualification](SENTINEL.md)
+  for a CLI check against the actual application in its own container. Service registration and approval still apply to service runs.
 * **It has a browser interface** (from 0.6.3), served by the same service at `/ui/`: sign in with a local user, see which profiles can run here (and, for each that cannot, the code, the reason and the remedy), register
   targets, estimate, start and approve runs, follow their events, open the evidence and its independent verification, browse the history. It is static files with a strict content-security policy (no third-party asset,
   no inline script), the same API (`/v1`) that scripts and other products use, and no second store. The product's own report is still the static HTML page of `redevops-qa report --format html`

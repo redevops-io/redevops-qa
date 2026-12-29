@@ -1,3 +1,4 @@
+import { runView, viewCard, closeWorkspace } from "/ui/workflow.js";
 // redevops-qa interface: framework-free, no third-party asset, no markup built from strings, no inline handler. Every string from the API is placed as a text node.
 const state = { session: null, csrf: null, info: null, poll: null, first: true };
 const main = document.getElementById("main");
@@ -201,7 +202,10 @@ async function viewNew() {
     const body = { target_id: target.value, profile: profile.value };
     if (needs) body.estimate_digest = estimate.digest;
     if (!defect.disabled && defect.value !== "none") body.defect = defect.value;
-    try { const r = await api("POST", "/v1/runs", body); navigate("/ui/runs/" + r.id); } catch (e) { out.replaceChildren(errBox(e)); }
+    if (start.disabled) return;
+    start.disabled = true;
+    try { const r = await api("POST", "/v1/runs", body); navigate("/ui/runs/" + r.id); }
+    catch (e) { out.replaceChildren(errBox(e), link("/ui/runs", "Check run history before retrying")); }
   });
   profile.addEventListener("change", () => { estimate = null; start.disabled = !!current().run_approval && current().run_approval === "required"; if (current().run_approval !== "required") start.disabled = false; out.replaceChildren(); });
   const form = h("form", { onsubmit: (e) => e.preventDefault() },
@@ -209,9 +213,11 @@ async function viewNew() {
     lab("ndefect", "Seeded defect (fixture app only)", defect, h("span", { class: "hint" }, "A defect seeds a known fault so you can see a failing verdict.")),
     h("div", { class: "row" }, est, start));
   page("New run", form, out, h("h2", {}, "Profiles that cannot run here"), reasons);
+  const params = new URLSearchParams(location.search);
+  if (targets.items.some(t => t.id === params.get("target"))) target.value = params.get("target");
   await refresh();
+  if (profiles.some(p => p.id === params.get("profile") && p.available)) profile.value = params.get("profile");
   start.disabled = current().run_approval === "required" ? true : !profiles.some((p) => p.available);
-  const primary = form.querySelector("#nprofile"); primary.addEventListener("change", () => { start.disabled = current().run_approval === "required" ? true : false; });
   void info;
 }
 
@@ -228,13 +234,72 @@ async function viewRuns() {
   page("Runs", filter, rows.length ? table(["Run", "Profile", "State", "Outcome", "Level"], rows, "Run history") : h("p", { class: "muted" }, "No run matches."), next);
 }
 
+function readiness(id, compare = false) {
+  const base = "/v1/runs/" + encodeURIComponent(id);
+  let baselineId = "", history = [], run;
+  const load = async () => {
+    const r = await api("GET", base);
+    const params = new URLSearchParams({target_id: r.target_id, profile: r.profile, limit: "100"});
+    const [events, targets, profiles, runs, info] = await Promise.all([
+      api("GET", base + "/events?limit=100"),
+      api("GET", "/v1/targets"),
+      api("GET", "/v1/profiles?target_id=" + encodeURIComponent(r.target_id)),
+      api("GET", "/v1/runs?" + params),
+      api("GET", "/v1/info")
+    ]);
+    const target = targets.items.find(t => t.id === r.target_id);
+    const profile = profiles.items.find(p => p.id === r.profile);
+    history = runs.items.filter(item => item.id !== r.id && item.target_id === r.target_id && item.profile === r.profile);
+    const data = {run: r, events, target, profile: {machine: info.machine, ...profile}, baseline: history.find(item => item.id === baselineId)};
+    run = r;
+    if (r.bundle) {
+      try {
+        data.evidence = await api("GET", base + "/evidence");
+        data.verified = await api("GET", base + "/verify");
+      } catch (err) {
+        if (err.status === 401 || err.status === 403 || err.status === 404) throw err;
+        data.problem = "Evidence could not be independently checked. Open the source for details.";
+      }
+    }
+    return runView(id, data, compare);
+  };
+  return viewCard(compare ? "Compare runs" : "Review release", load, {
+    route: compare ? "comparison" : "run",
+    controls: {
+      baseline: refresh => {
+        const select = h("select", {"aria-label": "Baseline run", disabled: !history.length},
+          h("option", {value: ""}, history.length ? "Choose baseline" : "No other runs in the latest 100"),
+          history.map(item => h("option", {value: item.id, selected: item.id === baselineId}, item.id + " · " + (item.outcome || item.state))));
+        select.addEventListener("change", () => { baselineId = select.value; refresh(); });
+        return select;
+      }
+    },
+    evidence: async file => {
+      if (!Number.isSafeInteger(file.index) || file.index < 0 || file.size > 1024 * 1024) return "Use the evidence download for this file.";
+      const res = await fetch(base + "/evidence/files/" + file.index, {credentials: "same-origin"});
+      if (!res.ok) throw new Error();
+      const bytes = await res.arrayBuffer();
+      const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
+      if (digest !== String(file.sha256).replace(/^sha256:/, "")) return "Digest mismatch. Preview withheld.";
+      if (/\.png$/i.test(file.path)) return "Screenshot digest checked. Download the original from Evidence and verification.";
+      return new TextDecoder("utf-8", {fatal: true}).decode(bytes).slice(0, 12000);
+    },
+    actions: {
+      plan: {label: "Review rerun options", run: () => navigate("/ui/new?" + new URLSearchParams({target: run.target_id, profile: run.profile}))},
+      receipt: {label: "Evidence and verification", run: () => navigate("/ui/runs/" + id + "/evidence")},
+      origin: {label: "Return to run controls", run: () => document.getElementById("title").focus()},
+      output: {label: "Open command output", run: () => window.open(base + "/output", "_blank", "noopener")}
+    }
+  });
+}
+
 async function viewRun(id) {
   let after = 0;
   const eventsBody = h("tbody", {});
   const box = h("div", {});
   const actions = h("div", { class: "row" });
   const evid = h("div", {});
-  page("Run " + id, box, h("h2", {}, "Progress"), h("p", { class: "small muted" }, "The runner reports the start and the end of a run; it does not report per-step progress in this release."),
+  page("Run " + id, box, h("div", {class: "row"}, readiness(id), readiness(id, true)), h("h2", {}, "Progress"), h("p", { class: "small muted" }, "The runner reports the start and the end of a run; it does not report per-step progress in this release."),
     h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Run events" }, h("table", {}, h("thead", {}, h("tr", {}, ["#", "Time", "Event", "Detail"].map((x) => h("th", { scope: "col" }, x)))), eventsBody)), evid);
   async function once() {
     let r;
@@ -304,6 +369,7 @@ async function viewAbout() {
 
 // ---------------------------------------------------------------------------------------------- router
 async function render() {
+  closeWorkspace();
   stopPolling();
   const path = location.pathname.replace(/\/+$/, "") || "/ui";
   try {
